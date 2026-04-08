@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MG2215 — UTS Solusi | Marchel A. Shevchenko</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* CLEAN INDUSTRIAL DARK MODE PALETTE */
+  --bg: #09090b;
+  --bg-radial: radial-gradient(circle at 50% 0%, #1a1a24 0%, #09090b 70%);
+  --bg2: #18181b;
+  --bg3: #27272a;
+  --border: #3f3f46;
+  --border2: #52525b;
+  
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  
+  /* REFINED ACCENT COLORS (Less neon, more professional) */
+  --accent: #f59e0b;     /* Amber */
+  --accent-dim: rgba(245, 158, 11, 0.15);
+  --accent2: #0ea5e9;    /* Sky Blue */
+  --accent2-dim: rgba(14, 165, 233, 0.15);
+  --accent3: #10b981;    /* Emerald */
+  --accent3-dim: rgba(16, 185, 129, 0.15);
+  --accent4: #ef4444;    /* Red */
+  
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background: var(--bg);
+  background-image: var(--bg-radial);
+  background-attachment: fixed;
+  color:var(--text);
+  min-height:100vh;
+  font-size:14px;
+  line-height:1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* TOP BAR (Glassmorphism Refined) */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(9, 9, 11, 0.8);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0;
+  height:52px;
+  box-shadow: var(--shadow-sm);
+}
+.topbar-brand{
+  padding:0 24px;
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:600;
+  color:var(--text);
+  letter-spacing:.06em;
+  border-right:1px solid var(--border);
+  height:100%;display:flex;align-items:center;
+  white-space:nowrap;
+}
+.topbar-brand span { color: var(--accent); margin-left: 4px; }
+.topbar-nav{
+  display:flex;height:100%;
+}
+.tnav{
+  padding:0 20px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  cursor:pointer;
+  border:none;background:none;
+  border-right:1px solid var(--border);
+  height:100%;
+  letter-spacing:.04em;
+  transition:all .3s ease;
+  position:relative;
+  white-space:nowrap;
+}
+.tnav:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.tnav.active{color:var(--text);background:var(--bg3)}
+.tnav.active::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--accent2);
+}
+.topbar-right{
+  margin-left:auto;
+  padding:0 24px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--dim);
+  white-space:nowrap;
+  display:flex; align-items:center;
+}
+.status-dot{
+  display:inline-block;width:8px;height:8px;
+  border-radius:50%;background:var(--accent3);
+  margin-right:8px;
+  box-shadow: 0 0 8px var(--accent3-dim);
+  animation:pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* MAIN */
+main{
+  margin-top:52px;
+  max-width:1100px;
+  margin-left:auto;margin-right:auto;
+  padding:40px 24px 80px;
+}
+
+.panel{display:none; animation: fadeIn 0.4s ease forwards; opacity:0; transform:translateY(10px);}
+.panel.active{display:block;}
+
+@keyframes fadeIn{
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* HERO */
+.hero{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:40px;
+  margin-bottom:32px;
+  position:relative;
+  overflow:hidden;
+  box-shadow: var(--shadow-md);
+}
+.hero::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.hero-tag{
+  font-family:var(--mono);font-size:11px;
+  color:var(--accent);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.hero-title{
+  font-size:32px;font-weight:600;
+  line-height:1.2;margin-bottom:8px;
+  letter-spacing:-.02em;
+}
+.hero-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap}
+.meta-chip{
+  font-family:var(--mono);font-size:11px;
+  padding:4px 10px;border-radius:4px;
+  background: var(--bg3);
+  border:1px solid var(--border);
+  color:var(--text);
+  letter-spacing:.04em;
+}
+.hero-scores{display:flex;flex-direction:column;gap:12px; background:var(--bg); padding:16px; border-radius:6px; border:1px solid var(--border);}
+.score-row{
+  font-family:var(--mono);font-size:12px;
+  display:flex;align-items:center;gap:12px;
+}
+.score-label{color:var(--muted);min-width:90px}
+.score-bar{
+  width:120px;height:8px;
+  background:var(--bg3);
+  border-radius:4px;
+  overflow:hidden;
+}
+.score-fill{height:100%;border-radius:4px;transition:width 1s cubic-bezier(0.4, 0, 0.2, 1)}
+.score-val{color:var(--text);min-width:30px; font-weight:600;}
+
+/* SECTION */
+.section-head{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:24px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.section-num{
+  font-family:var(--mono);font-size:12px;
+  color:var(--accent);letter-spacing:.06em;
+  background: var(--accent-dim);
+  padding: 4px 8px; border-radius: 4px;
+}
+.section-title{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.section-badge{
+  margin-left:auto;
+  font-family:var(--mono);font-size:11px;
+  padding:4px 10px;border-radius:4px;
+  letter-spacing:.04em;
+  font-weight: 500;
+}
+.badge-endo{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(245,158,11,0.3)}
+.badge-exo{background:var(--accent3-dim);color:var(--accent3);border:1px solid rgba(16,185,129,0.3)}
+.badge-sink{background:var(--accent2-dim);color:var(--accent2);border:1px solid rgba(14,165,233,0.3)}
+
+/* FLOW DIAGRAM (Node Based Look) */
+.flow-diagram{
+  display:flex;align-items:stretch;
+  gap:8px;
+  margin-bottom:32px;
+  padding:20px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow-x:auto;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+.fnode{
+  min-width:110px;flex:1;
+  padding:12px 14px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:6px;
+  text-align:center;
+  flex-shrink:0;
+  display:flex; flex-direction:column; justify-content:center;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.fnode:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.fnode .fn-type{
+  font-family:var(--mono);font-size:10px;
+  color:var(--dim);letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.fnode .fn-name{font-size:14px;font-weight:600; color:var(--text)}
+.fnode .fn-val{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px; background:var(--bg3); padding:2px 4px; border-radius:3px;}
+.fnode.inp{border-color:rgba(14,165,233,0.5); border-top: 3px solid var(--accent2);}
+.fnode.reactor{border-color:rgba(245,158,11,0.5); border-top: 3px solid var(--accent); background:var(--bg3);}
+.fnode.outp{border-color:rgba(16,185,129,0.5); border-top: 3px solid var(--accent3);}
+.farrow{
+  display:flex; align-items:center; justify-content:center;
+  padding:0 4px;color:var(--dim);
+  font-size:16px;flex-shrink:0; font-weight:bold;
+}
+
+/* METRICS GRID */
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px;
+  margin-bottom:32px;
+}
+.metric{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:20px;
+  transition: border-color 0.3s;
+}
+.metric:hover { border-color: var(--border2); }
+.metric-label{
+  font-family:var(--mono);font-size:11px;
+  color:var(--muted);letter-spacing:.05em;
+  margin-bottom:8px;
+}
+.metric-val{
+  font-size:28px;font-weight:600;
+  line-height:1.1; letter-spacing:-0.02em;
+}
+.metric-unit{font-size:13px;font-weight:500;color:var(--dim);margin-left:4px}
+.metric-sub{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:8px}
+.c-amber{color:var(--accent)}
+.c-blue{color:var(--accent2)}
+.c-green{color:var(--accent3)}
+.c-red{color:var(--accent4)}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{
+  display:flex;gap:0;
+  background: var(--bg2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all .3s ease;
+}
+.step:hover{border-color:var(--border2); background:var(--bg3);}
+.step.open{border-color:var(--accent2); box-shadow: 0 0 0 1px var(--accent2);}
+.step-gutter{
+  width:48px;flex-shrink:0;
+  background:var(--bg);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  align-items:center;
+  padding:16px 0 0;
+  font-family:var(--mono);
+  color:var(--dim);
+}
+.step-gutter .sn{
+  width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--muted);
+  font-weight:600;
+  transition: all 0.3s;
+}
+.step.open .step-gutter .sn{
+  background:var(--accent2-dim);
+  border-color:var(--accent2);
+  color:var(--accent2);
+}
+.step-content{flex:1;padding:16px 20px}
+.step-header{
+  display:flex;align-items:center;gap:12px;
+}
+.step-title{font-size:15px;font-weight:500;}
+.step-toggle{
+  margin-left:auto;
+  font-family:var(--mono);font-size:20px;
+  color:var(--dim);
+  transition:transform .3s ease;
+}
+.step.open .step-toggle{transform:rotate(45deg);color:var(--accent2)}
+.step-body{
+  display:none;
+  margin-top:16px;
+  border-top:1px solid var(--border);
+  padding-top:16px;
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown{ from{opacity:0; transform:translateY(-10px)} to{opacity:1; transform:translateY(0)} }
+.step.open .step-body{display:block}
+.step-desc{
+  font-size:14px;color:var(--muted);
+  margin-bottom:16px;line-height:1.7;
+}
+.code-block{
+  font-family:var(--mono);font-size:13px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent2);
+  border-radius:4px;
+  padding:16px;
+  white-space:pre-wrap;
+  color:var(--text);
+  line-height:1.8;
+  overflow-x: auto;
+}
+.code-block .kw{color:var(--accent)}
+.code-block .num{color:var(--accent2)}
+.code-block .cm{color:var(--dim)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;margin:16px 0; border-radius:6px; border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:13px; background:var(--bg2);}
+thead th{
+  font-family:var(--mono);font-size:11px;
+  color:var(--muted);letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  background:var(--bg);
+}
+tbody td{
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  color:var(--muted);
+}
+tbody tr{transition:background 0.2s;}
+tbody tr:hover td{background:var(--bg3);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+.td-num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.td-bold{font-weight:600;color:var(--text)}
+.tr-total td{background:var(--bg);color:var(--text);font-weight:600;border-top:2px solid var(--border)}
+
+/* RESULT BOX */
+.result{
+  margin-top:32px;
+  background:var(--bg2);
+  border:1px solid var(--accent3);
+  box-shadow: 0 0 20px var(--accent3-dim);
+  border-radius:8px;
+  padding:24px;
+  display:flex;align-items:center;gap:24px;
+  position: relative;
+  overflow: hidden;
+}
+.result::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent3);
+}
+.result-label{
+  font-family:var(--mono);font-size:11px;
+  color:var(--accent3);letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.result-val{font-size:36px;font-weight:600;color:var(--text);letter-spacing:-.02em; line-height:1;}
+.result-unit{font-size:16px;font-weight:500;color:var(--muted);margin-left:8px}
+.result-check{
+  margin-left:auto;
+  font-family:var(--mono);font-size:12px;
+  color:var(--muted);
+  text-align:right;
+  line-height:1.8;
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+.result-check span { color: var(--accent3); font-weight: bold; }
+
+/* WARN BOX */
+.warn{
+  background:var(--accent-dim);
+  border:1px solid rgba(245, 158, 11, 0.3);
+  border-radius:6px;
+  padding:16px 20px;
+  margin-bottom:24px;
+  font-size:14px;
+  color: #fcd34d;
+  line-height:1.7;
+}
+.warn strong{color:var(--accent)}
+
+/* MATRIX DISPLAY */
+.matrix-viz{
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:4px;
+  padding:20px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  margin:16px 0;
+  font-family:var(--mono);font-size:11px;
+}
+.mx-cell{
+  padding:8px 4px;
+  text-align:center;
+  border-radius:4px;
+  min-width:0;
+  transition:all .2s ease;
+  position: relative;
+  cursor: crosshair;
+}
+.mx-cell:hover{transform:scale(1.1); z-index: 10; font-weight:bold; box-shadow:var(--shadow-sm);}
+.mx-pos{background:var(--accent2-dim);color:var(--accent2); border:1px solid rgba(14,165,233,0.2);}
+.mx-neg{background:rgba(239,68,68,0.15);color:var(--accent4); border:1px solid rgba(239,68,68,0.2);}
+.mx-zero{background:var(--bg);color:var(--border2)}
+.mx-rhs{
+  background:var(--accent-dim);
+  color:var(--accent);
+  border:1px solid rgba(245,158,11,0.2);
+  margin-left:8px;
+}
+.mx-head{
+  font-size:10px;color:var(--dim);
+  background:transparent;
+  font-weight: 600;
+}
+
+/* OVERVIEW COMPARISON */
+.overview-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:32px;
+}
+.ov-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all .3s ease;
+}
+.ov-card:hover{border-color:var(--border2);transform:translateY(-2px); box-shadow:var(--shadow-md);}
+.ov-card::after{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;width:4px;
+}
+.ov-card.c1::after{background:var(--accent)}
+.ov-card.c2::after{background:var(--accent2)}
+.ov-card.c3::after{background:var(--accent3)}
+.ov-soal{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.08em;margin-bottom:12px}
+.ov-name{font-size:16px;font-weight:600;margin-bottom:8px; color:var(--text);}
+.ov-result{font-family:var(--mono);font-size:24px;font-weight:600;margin-bottom:4px}
+.ov-sub{font-size:12px;color:var(--muted)}
+
+/* ENERGY COMPARE BAR */
+.e-compare{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:24px;margin-bottom:32px;
+}
+.e-title{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:12px;}
+.e-row{margin-bottom:20px}
+.e-row-label{
+  display:flex;justify-content:space-between;
+  font-size:13px;margin-bottom:8px;
+}
+.e-row-label span:first-child{color:var(--text);font-weight:500}
+.e-row-label span:last-child{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.e-bars{display:flex;flex-direction:column;gap:6px}
+.e-bar-row{display:flex;align-items:center;gap:12px}
+.e-bar-tag{font-family:var(--mono);font-size:10px;color:var(--dim);width:32px;flex-shrink:0; font-weight:600;}
+.e-bar-track{flex:1;height:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.e-bar-fill{height:100%;border-radius:4px; transition: width 1s ease-in-out;}
+.e-bar-num{font-family:var(--mono);font-size:11px;color:var(--text);min-width:80px;text-align:right; font-weight:500;}
+
+/* SIMULATION PANEL (Interactive Enhanced) */
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.sim-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:24px;
+}
+.sim-card-title{
+  font-family:var(--mono);font-size:12px;
+  color:var(--text);letter-spacing:.05em;
+  margin-bottom:20px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  font-weight:600;
+}
+.slider-group{margin-bottom:20px}
+.slider-label{
+  display:flex;justify-content:space-between;
+  font-size:13px;margin-bottom:8px;
+}
+.slider-label span:first-child{color:var(--muted)}
+.slider-label span:last-child{
+  font-family:var(--mono);
+  color:var(--accent);font-weight:600;
+  background:var(--bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border);
+}
+input[type=range]{
+  width:100%;
+  -webkit-appearance:none;
+  background:transparent;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%; height: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:18px;height:18px;
+  border-radius:50%;
+  background:var(--accent);
+  cursor:pointer;
+  margin-top:-7px;
+  box-shadow: 0 0 10px rgba(245,158,11,0.5);
+  transition: transform 0.1s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+input[type=range]:focus { outline: none; }
+
+.sim-outputs{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:24px;
+}
+.sim-out{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.sim-out-fill-bg {
+  position: absolute; left: 0; bottom: 0; top: 0;
+  background: var(--bg3); z-index: 0;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.5;
+}
+.sim-out-content { position: relative; z-index: 1; }
+.sim-out-label{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.05em;margin-bottom:6px; font-weight:600;}
+.sim-out-val{font-family:var(--mono);font-size:20px;font-weight:600;}
+
+@media(max-width:768px){
+  .overview-grid,.sim-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-scores{display:none}
+  .topbar-right{display:none}
+  .fnode{min-width: 80px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">MG2215 <span>DEV</span></div>
+  <div class="topbar-nav">
+    <button class="tnav active" onclick="showTab('overview',this)">OVERVIEW</button>
+    <button class="tnav" onclick="showTab('eaf',this)">I — EAF</button>
+    <button class="tnav" onclick="showTab('flash',this)">II — FLASH</button>
+    <button class="tnav" onclick="showTab('fbr',this)">III — FBR</button>
+    <button class="tnav" onclick="showTab('sim',this)">SIMULASI</button>
+  </div>
+  <div class="topbar-right">
+    <span class="status-dot"></span>UTS 8 APR 2026 &nbsp;·&nbsp; Marchel A. Shevchenko
+  </div>
+</div>
+
+<main>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">SOLUSI UJIAN TENGAH SEMESTER</div>
+      <div class="hero-title">Perhitungan Metalurgi Proses</div>
+      <div class="hero-sub">Departemen Teknik Metalurgi, FTTM — Institut Teknologi Bandung</div>
+      <div class="hero-meta">
+        <span class="meta-chip">D.Sc.(Tech.) Ir. Imam Santoso, S.T, M.Phil.</span>
+        <span class="meta-chip">Dr.mont. Ir. Wahyudin Prawira Minwal, S.T, M.T.</span>
+        <span class="meta-chip">Basis: 1 ton umpan/soal</span>
+        <span class="meta-chip">Satuan: kmol × kJ/mol = MJ</span>
+      </div>
+    </div>
+    <div class="hero-scores">
+      <div class="score-row">
+        <span class="score-label">SOAL I (25%)</span>
+        <div class="score-bar"><div class="score-fill" style="width:100%;background:var(--accent)"></div></div>
+        <span class="score-val c-amber">EAF</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">SOAL II (25%)</span>
+        <div class="score-bar"><div class="score-fill" style="width:100%;background:var(--accent2)"></div></div>
+        <span class="score-val c-blue">FLASH</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">SOAL III (50%)</span>
+        <div class="score-bar"><div class="score-fill" style="width:100%;background:var(--accent3)"></div></div>
+        <span class="score-val c-green">FBR</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-overview" class="panel active">
+
+  <div class="overview-grid">
+    <div class="ov-card c1" onclick="showTabById('eaf')">
+      <div class="ov-soal">SOAL I — 25% &nbsp;→</div>
+      <div class="ov-name">Electric Arc Furnace (RKEF)</div>
+      <div class="ov-result c-amber">34,4 <span style="font-size:14px;font-weight:500;color:var(--muted)">kVA</span></div>
+      <div class="ov-sub">Kapasitas trafo minimum</div>
+      <span class="section-badge badge-endo" style="display:inline-block;margin-top:12px">+1113 MJ endotermik</span>
+    </div>
+    <div class="ov-card c2" onclick="showTabById('flash')">
+      <div class="ov-soal">SOAL II — 25% &nbsp;→</div>
+      <div class="ov-name">Flash Smelting Tembaga</div>
+      <div class="ov-result c-blue">7×7 <span style="font-size:14px;font-weight:500;color:var(--muted)">matriks</span></div>
+      <div class="ov-sub">+ massa semua aliran</div>
+      <span class="section-badge badge-exo" style="display:inline-block;margin-top:12px">−400 MJ heat loss</span>
+    </div>
+    <div class="ov-card c3" onclick="showTabById('fbr')">
+      <div class="ov-soal">SOAL III — 50% &nbsp;→</div>
+      <div class="ov-name">FBR Roasting Bijih Emas</div>
+      <div class="ov-result c-green">597,6 <span style="font-size:14px;font-weight:500;color:var(--muted)">kg</span></div>
+      <div class="ov-sub">Air cake per ton bijah</div>
+      <span class="section-badge badge-sink" style="display:inline-block;margin-top:12px">−2637 MJ surplus panas</span>
+    </div>
+  </div>
+
+  <div class="e-compare">
+    <div class="e-title">NERACA ENERGI PERBANDINGAN — H_IN vs H_OUT per 1000 kg umpan</div>
+
+    <div class="e-row">
+      <div class="e-row-label">
+        <span>EAF — kalsin NiO/FeO ke FeNi cair</span>
+        <span>ΔH = +1113 MJ (endotermik → butuh listrik)</span>
+      </div>
+      <div class="e-bars">
+        <div class="e-bar-row">
+          <span class="e-bar-tag">H_in</span>
+          <div class="e-bar-track"><div class="e-bar-fill" style="width:100%;background:var(--accent2)"></div></div>
+          <span class="e-bar-num">−12 051 MJ</span>
+        </div>
+        <div class="e-bar-row">
+          <span class="e-bar-tag">H_out</span>
+          <div class="e-bar-track"><div class="e-bar-fill" style="width:90.8%;background:var(--accent2-dim);border-right:1px solid var(--accent2)"></div></div>
+          <span class="e-bar-num">−10 937 MJ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="e-row">
+      <div class="e-row-label">
+        <span>Flash Smelting — CuFeS₂ ke matte + slag + SO₂</span>
+        <span>ΔH = −400 MJ (eksotermik, surplus = heat loss)</span>
+      </div>
+      <div class="e-bars">
+        <div class="e-bar-row">
+          <span class="e-bar-tag">H_in</span>
+          <div class="e-bar-track"><div class="e-bar-fill" style="width:20.7%;background:var(--accent)"></div></div>
+          <span class="e-bar-num">−2 496 MJ</span>
+        </div>
+        <div class="e-bar-row">
+          <span class="e-bar-tag">H_out</span>
+          <div class="e-bar-track"><div class="e-bar-fill" style="width:24%;background:var(--accent-dim);border-right:1px solid var(--accent)"></div></div>
+          <span class="e-bar-num">−2 896 MJ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="e-row" style="margin-bottom:0">
+      <div class="e-row-label">
+        <span>FBR Roasting — bijah sulfida ke oksida + gas</span>
+        <span>ΔH = −2637 MJ (sangat eksotermik → butuh air cake)</span>
+      </div>
+      <div class="e-bars">
+        <div class="e-bar-row">
+          <span class="e-bar-tag">H_in</span>
+          <div class="e-bar-track"><div class="e-bar-fill" style="width:46.7%;background:var(--accent3)"></div></div>
+          <span class="e-bar-num">−5 628 MJ</span>
+        </div>
+        <div class="e-bar-row">
+          <span class="e-bar-tag">H_out</span>
+          <div class="e-bar-track"><div class="e-bar-fill" style="width:68.6%;background:var(--accent3-dim);border-right:1px solid var(--accent3)"></div></div>
+          <span class="e-bar-num">−8 265 MJ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Soal</th><th>Proses</th><th>Tipe</th><th class="td-num">H_in (MJ)</th><th class="td-num">H_out (MJ)</th><th class="td-num">ΔH (MJ)</th><th>Jawaban</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-bold">I</td>
+          <td>EAF / RKEF</td>
+          <td><span style="color:var(--accent);font-family:var(--mono);font-size:11px;background:var(--accent-dim);padding:2px 6px;border-radius:4px;">ENDO</span></td>
+          <td class="td-num">−12 051</td><td class="td-num">−10 937</td><td class="td-num c-amber">+1 113</td>
+          <td class="td-bold">34,4 kVA</td>
+        </tr>
+        <tr>
+          <td class="td-bold">II</td>
+          <td>Flash Smelting</td>
+          <td><span style="color:var(--accent3);font-family:var(--mono);font-size:11px;background:var(--accent3-dim);padding:2px 6px;border-radius:4px;">EXO</span></td>
+          <td class="td-num">−2 496</td><td class="td-num">−2 896</td><td class="td-num c-green">−400</td>
+          <td class="td-bold">7 aliran</td>
+        </tr>
+        <tr>
+          <td class="td-bold">III</td>
+          <td>FBR Roasting</td>
+          <td><span style="color:var(--accent2);font-family:var(--mono);font-size:11px;background:var(--accent2-dim);padding:2px 6px;border-radius:4px;">SINK</span></td>
+          <td class="td-num">−5 628</td><td class="td-num">−8 265</td><td class="td-num c-blue">−2 637</td>
+          <td class="td-bold">597,6 kg H₂O</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="panel-eaf" class="panel">
+  <div class="section-head">
+    <span class="section-num">SOAL I</span>
+    <span class="section-title">Electric Arc Furnace — RKEF Nikel</span>
+    <span class="section-badge badge-endo">25%</span>
+  </div>
+
+  <div class="flow-diagram">
+    <div class="fnode inp">
+      <div class="fn-type">input</div>
+      <div class="fn-name">Kalsin</div>
+      <div class="fn-val">1000 kg, 600°C</div>
+    </div>
+    <div class="farrow">+</div>
+    <div class="fnode inp">
+      <div class="fn-type">input</div>
+      <div class="fn-name">Udara</div>
+      <div class="fn-val">158,93 kg, 25°C</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fnode reactor">
+      <div class="fn-type">reaktor</div>
+      <div class="fn-name">EAF</div>
+      <div class="fn-val">85 ton/jam</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fnode outp">
+      <div class="fn-type">output</div>
+      <div class="fn-name">FeNi cair</div>
+      <div class="fn-val">1600°C</div>
+    </div>
+    <div class="farrow">+</div>
+    <div class="fnode outp">
+      <div class="fn-type">output</div>
+      <div class="fn-name">Slag</div>
+      <div class="fn-val">1600°C</div>
+    </div>
+    <div class="farrow">+</div>
+    <div class="fnode outp">
+      <div class="fn-type">output</div>
+      <div class="fn-name">Off-gas</div>
+      <div class="fn-val">1100°C</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">H INPUT (KALSIN)</div><div class="metric-val c-amber">−12 051<span class="metric-unit">MJ</span></div><div class="metric-sub">600°C, tabel H₆₀₀</div></div>
+    <div class="metric"><div class="metric-label">H OUTPUT (TOTAL)</div><div class="metric-val">−10 937<span class="metric-unit">MJ</span></div><div class="metric-sub">FeNi + slag + offgas</div></div>
+    <div class="metric"><div class="metric-label">Q PROSES</div><div class="metric-val c-blue">+1 113<span class="metric-unit">MJ</span></div><div class="metric-sub">endotermik</div></div>
+    <div class="metric"><div class="metric-label">KAPASITAS TRAFO</div><div class="metric-val c-green">34,4<span class="metric-unit">kVA</span></div><div class="metric-sub">PF=0,9 | loss=15%</div></div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step open" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">1</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Konversi komposisi kalsin ke kmol</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">Bagi massa tiap komponen dengan massa molar (Mr) dari tabel soal.</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Komponen</th><th class="td-num">Massa (kg)</th><th class="td-num">Mr</th><th class="td-num">n (kmol)</th></tr></thead>
+              <tbody>
+                <tr><td>NiO</td><td class="td-num">23,48</td><td class="td-num">74,69</td><td class="td-num td-bold">0,3143</td></tr>
+                <tr><td>FeO</td><td class="td-num">148,73</td><td class="td-num">71,85</td><td class="td-num td-bold">2,0700</td></tr>
+                <tr><td>Fe₂O₃</td><td class="td-num">11,74</td><td class="td-num">159,69</td><td class="td-num td-bold">0,0735</td></tr>
+                <tr><td>MgO</td><td class="td-num">328,77</td><td class="td-num">40,30</td><td class="td-num td-bold">8,1560</td></tr>
+                <tr><td>SiO₂</td><td class="td-num">465,75</td><td class="td-num">60,09</td><td class="td-num td-bold">7,7510</td></tr>
+                <tr><td>C</td><td class="td-num">21,53</td><td class="td-num">12,01</td><td class="td-num td-bold">1,7927</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">2</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Hitung H input — kalsin pada 600°C</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">Gunakan H₆₀₀ dari tabel termodinamika. H udara = 0 (referensi 25°C).</div>
+          <div class="code-block"><span class="cm">-- Kalsin 600°C --</span>
+H = <span class="num">0,3143</span>×(<span class="num">−206,97</span>) + <span class="num">2,070</span>×(<span class="num">−234,62</span>)
+  + <span class="num">0,0735</span>×(<span class="num">−731,17</span>) + <span class="num">8,156</span>×(<span class="num">−574,99</span>)
+  + <span class="num">7,751</span>×(<span class="num">−873,92</span>) + <span class="num">1,793</span>×(<span class="num">9,18</span>)
+= <span class="num">−65,05</span> + (<span class="num">−485,66</span>) + (<span class="num">−53,74</span>) + (<span class="num">−4688,43</span>)
+  + (<span class="num">−6774,18</span>) + <span class="num">16,46</span>
+<span class="kw">= −12 050,60 MJ</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">3</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Hitung H output — FeNi + Slag + Off-gas</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">FeNi cair dan slag menggunakan H₁₆₀₀; off-gas (CO₂, CO, N₂) menggunakan H₁₁₀₀.</div>
+          <div class="code-block"><span class="cm">-- FeNi cair 1600°C --</span>
+H_FeNi  = <span class="num">21,22</span> + <span class="num">105,49</span> + <span class="num">0,38</span> + <span class="num">0,61</span>
+        <span class="kw">= +127,70 MJ</span>
+
+<span class="cm">-- Slag 1600°C --</span>
+H_slag  = <span class="num">−1,87</span> + (<span class="num">−141,64</span>) + (<span class="num">−6214,35</span>) + (<span class="num">−4260,90</span>)
+        <span class="kw">= −10 618,76 MJ</span>
+
+<span class="cm">-- Off-gas 1100°C --</span>
+H_offgas= <span class="num">−603,85</span> + <span class="num">9,61</span> + <span class="num">148,07</span>
+        <span class="kw">= −446,17 MJ</span>
+
+H_out   = <span class="num">127,70</span> + (<span class="num">−10618,76</span>) + (<span class="num">−446,17</span>)
+        <span class="kw">= −10 937,23 MJ</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">4</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Net process heat → kapasitas trafo minimum</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">Proses endotermik → butuh energi listrik. Trafo memasok energi dengan heat loss 15%. Laju kalsin 85 ton/jam.</div>
+          <div class="code-block"><span class="kw">Q_proses</span>  = H_out − H_in
+           = <span class="num">−10937,23</span> − (<span class="num">−12050,60</span>)
+           <span class="kw">= +1113,37 MJ/1000 kg</span>
+
+<span class="kw">Q_trafo</span>   = Q_proses / (1 − 0,15)
+           = <span class="num">1113,37</span> / <span class="num">0,85</span>
+           = <span class="num">1310,08 MJ</span> per 1000 kg
+
+<span class="kw">P_listrik</span> = <span class="num">1310,08</span> × <span class="num">85</span> ton/jam / <span class="num">3600</span> s/jam
+           = <span class="num">30,93 MW</span>
+
+<span class="kw">S_trafo</span>   = P_listrik / PF
+           = <span class="num">30,93</span> / <span class="num">0,9</span>
+           <span class="kw">= 34,4 kVA</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="result">
+    <div>
+      <div class="result-label">KAPASITAS TRAFO MINIMUM</div>
+      <div><span class="result-val">34,4</span><span class="result-unit">kVA</span></div>
+    </div>
+    <div class="result-check">
+      PF = 0,9 <span>✓</span><br>
+      Heat loss = 15% <span>✓</span><br>
+      Laju = 85 ton/jam <span>✓</span>
+    </div>
+  </div>
+</div>
+
+<div id="panel-flash" class="panel">
+  <div class="section-head">
+    <span class="section-num">SOAL II</span>
+    <span class="section-title">Flash Smelting — CuFeS₂ 1000 kg</span>
+    <span class="section-badge badge-exo">25%</span>
+  </div>
+
+  <div class="flow-diagram">
+    <div class="fnode inp"><div class="fn-type">umpan</div><div class="fn-name">CuFeS₂</div><div class="fn-val">5,449 kmol, 25°C</div></div>
+    <div class="farrow">+</div>
+    <div class="fnode inp"><div class="fn-type">blast</div><div class="fn-name">O₂ murni</div><div class="fn-val">5,471 kmol</div></div>
+    <div class="farrow">+</div>
+    <div class="fnode inp"><div class="fn-type">fluks</div><div class="fn-name">SiO₂</div><div class="fn-val">0,547 kmol</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode reactor"><div class="fn-type">reaktor</div><div class="fn-name">Flash Furnace</div><div class="fn-val">1227°C</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode outp"><div class="fn-type">matte</div><div class="fn-name">Cu₂S + FeS</div><div class="fn-val">751,73 kg</div></div>
+    <div class="farrow">+</div>
+    <div class="fnode outp"><div class="fn-type">slag</div><div class="fn-name">FeO+SiO₂</div><div class="fn-val">164,42 kg</div></div>
+    <div class="farrow">+</div>
+    <div class="fnode outp"><div class="fn-type">gas</div><div class="fn-name">SO₂</div><div class="fn-val">291,53 kg</div></div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step open" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">a</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Definisi 7 variabel + susun matriks A 7×7</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">x = (n_O₂, n_SiO₂_flux, n_Cu₂S, n_FeS, n_FeO, n_SiO₂_slag, n_SO₂). 7 persamaan: R1 Cu, R2 Fe, R3 S, R4 Si, R5 O, R6 slag ratio, R7 heat balance.</div>
+          <div style="margin:12px 0;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px">
+            <span style="display:inline-block;width:10px;height:10px;background:var(--accent2);border-radius:2px;margin-right:6px"></span>Positif
+            <span style="display:inline-block;width:10px;height:10px;background:var(--accent4);border-radius:2px;margin-left:12px;margin-right:6px"></span>Negatif
+          </div>
+          <div class="matrix-viz" id="matrix-grid"></div>
+          <div style="font-size:12px;color:var(--dim);margin-top:8px;font-family:var(--mono);text-align:center;">
+            Kolom: [ n_O₂ | n_SiO₂f | n_Cu₂S | n_FeS | n_FeO | n_SiO₂s | n_SO₂ ] | b
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">b</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Reduksi parametrik — n_FeS sebagai variabel bebas</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">R1 decoupled langsung. Substitusi R2–R6 ke R7 (heat balance) menghasilkan satu persamaan linear dalam n_FeS.</div>
+          <div class="code-block">Dari R1–R6 (x = n_FeS):
+  n_Cu₂S = <span class="num">2,7245</span>
+  n_FeO   = <span class="num">5,449 − x</span>
+  n_SO₂   = <span class="num">8,1735 − x</span>
+  n_SiO₂s = <span class="num">0,29893 × (5,449 − x)</span>
+  n_O₂    = <span class="num">10,898 − 1,5x</span>
+
+Substitusi ke R7:
+  H_in  = <span class="num">−2495,93 + 272,238x</span>
+  H_out = <span class="num">−4238,82 + 643,47x</span>
+
+H_out − H_in = <span class="num">−400</span>  (heat loss constraint)
+  <span class="num">1742,89 − 371,23x = 400</span>
+  <span class="kw">x = n_FeS = 3,6184 kmol</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">c</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Massa seluruh aliran — verifikasi neraca</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Aliran</th><th class="td-num">n (kmol)</th><th class="td-num">Mr (kg/kmol)</th><th class="td-num">Massa (kg)</th><th>Verifikasi</th></tr></thead>
+              <tbody>
+                <tr><td>O₂ blast</td><td class="td-num">5,4712</td><td class="td-num">32,00</td><td class="td-num td-bold">175,08</td><td></td></tr>
+                <tr><td>SiO₂ flux</td><td class="td-num">0,5474</td><td class="td-num">60,09</td><td class="td-num td-bold">32,89</td><td></td></tr>
+                <tr><td>Cu₂S (matte)</td><td class="td-num">2,7245</td><td class="td-num">159,16</td><td class="td-num td-bold">433,63</td><td></td></tr>
+                <tr><td>FeS (matte)</td><td class="td-num">3,6184</td><td class="td-num">87,91</td><td class="td-num td-bold">318,10</td><td></td></tr>
+                <tr><td>FeO (slag)</td><td class="td-num">1,8306</td><td class="td-num">71,85</td><td class="td-num td-bold">131,53</td><td style="color:var(--accent3); font-weight:bold;">80,0% ✓</td></tr>
+                <tr><td>SiO₂ (slag)</td><td class="td-num">0,5474</td><td class="td-num">60,09</td><td class="td-num td-bold">32,89</td><td style="color:var(--accent3); font-weight:bold;">20,0% ✓</td></tr>
+                <tr><td>SO₂ (offgas)</td><td class="td-num">4,5551</td><td class="td-num">64,00</td><td class="td-num td-bold">291,53</td><td></td></tr>
+                <tr class="tr-total"><td>m_in = 1207,97 kg</td><td class="td-num">—</td><td class="td-num">m_out = 1207,68 kg</td><td class="td-num">Δ &lt; 0,03%</td><td style="color:var(--accent3)">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--muted)">
+            Matte grade ≈ 46% Cu — khas flash smelter sebelum tahap konversi Peirce-Smith.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="result" style="border-color:var(--accent2); box-shadow: 0 0 20px var(--accent2-dim);">
+    <style>#panel-flash .result::before {background: var(--accent2)}</style>
+    <div>
+      <div class="result-label" style="color:var(--accent2)">MASSA MATTE TOTAL</div>
+      <div><span class="result-val" style="color:var(--text)">751,73</span><span class="result-unit" style="color:var(--muted)">kg</span></div>
+    </div>
+    <div class="result-check">
+      Slag 164,42 kg <span style="color:var(--accent2)">✓</span><br>
+      SO₂ 291,53 kg <span style="color:var(--accent2)">✓</span><br>
+      ΔH = −400,0 MJ <span style="color:var(--accent2)">✓</span>
+    </div>
+  </div>
+</div>
+
+<div id="panel-fbr" class="panel">
+  <div class="section-head">
+    <span class="section-num">SOAL III</span>
+    <span class="section-title">FBR Roasting — Bijih Emas Sulfida</span>
+    <span class="section-badge badge-sink">50%</span>
+  </div>
+
+  <div class="warn">
+    <strong>Dua koreksi kritis:</strong> (1) Rasio 53:3 adalah perbandingan <strong>massa FeS₂ reaktan</strong> ke jalur Fe₂O₃ vs. Fe₃O₄ — bukan rasio produk oksida. (2) Entalpi air diambil langsung dari tabel soal: H₂₅ = −285,83 kJ/mol dan H₆₅₀ = −218,45 kJ/mol.
+  </div>
+
+  <div class="flow-diagram">
+    <div class="fnode inp"><div class="fn-type">umpan</div><div class="fn-name">Bijih kering</div><div class="fn-val">1000 kg, 25°C</div></div>
+    <div class="farrow">+</div>
+    <div class="fnode inp"><div class="fn-type">injeksi</div><div class="fn-name">Udara</div><div class="fn-val">2005,14 kg</div></div>
+    <div class="farrow">+</div>
+    <div class="fnode inp"><div class="fn-type">heat sink</div><div class="fn-name">Air cake</div><div class="fn-val">597,6 kg</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode reactor"><div class="fn-type">reaktor</div><div class="fn-name">FBR 650°C</div><div class="fn-val">stoikiometri tepat</div></div>
+    <div class="farrow">→</div>
+    <div class="fnode outp"><div class="fn-type">solid</div><div class="fn-name">Produk padat</div><div class="fn-val">791,07 kg</div></div>
+    <div class="farrow">+</div>
+    <div class="fnode outp"><div class="fn-type">gas</div><div class="fn-name">SO₂ + N₂</div><div class="fn-val">650°C</div></div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step open" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">a</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Kebutuhan udara — oksidasi semua sulfida (20%)</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="code-block"><span class="cm">-- FeS₂ jalur Fe₂O₃ (53/56 × 580 kg = 548,93 kg) --</span>
+  4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂
+  n_a = <span class="num">4,5752</span> kmol  →  n_O₂,a = <span class="num">12,5818</span> kmol
+
+<span class="cm">-- FeS₂ jalur Fe₃O₄ (3/56 × 580 kg = 31,07 kg) --</span>
+  3FeS₂ + 8O₂  → Fe₃O₄  + 6SO₂
+  n_b = <span class="num">0,2590</span> kmol  →  n_O₂,b = <span class="num">0,6906</span> kmol
+
+<span class="cm">-- ZnS → ZnO → ZnFe₂O₄ --</span>
+  ZnS + 3/2 O₂ → ZnO + SO₂
+  n_O₂,ZnS = <span class="num">1,0775</span> kmol
+
+<span class="cm">-- PbS → PbO → Pb₂Fe₂Si₂O₉ --</span>
+  PbS + 3/2 O₂ → PbO + SO₂
+  n_O₂,PbS = <span class="num">0,2508</span> kmol
+
+<span class="kw">n_O₂ total = 14,6007 kmol → 467,22 kg</span>
+<span class="kw">n_N₂       = 54,9259 kmol → 1537,92 kg</span>
+<span class="kw">m_udara    = 2005,14 kg/ton bijih</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">b</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Berat produk padat — 6 komponen (5%)</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Komponen</th><th class="td-num">n (kmol)</th><th class="td-num">Mr</th><th class="td-num">Massa (kg)</th></tr></thead>
+              <tbody>
+                <tr><td>Fe₂O₃ sisa</td><td class="td-num">1,4857</td><td class="td-num">159,69</td><td class="td-num td-bold">237,25</td></tr>
+                <tr><td>Fe₃O₄</td><td class="td-num">0,0863</td><td class="td-num">231,53</td><td class="td-num td-bold">19,99</td></tr>
+                <tr><td>ZnFe₂O₄</td><td class="td-num">0,7183</td><td class="td-num">241,07</td><td class="td-num td-bold">173,17</td></tr>
+                <tr><td>Pb₂Fe₂Si₂O₉</td><td class="td-num">0,0836</td><td class="td-num">726,25</td><td class="td-num td-bold">60,71</td></tr>
+                <tr><td>SiO₂ sisa</td><td class="td-num">3,8268</td><td class="td-num">60,09</td><td class="td-num td-bold">229,95</td></tr>
+                <tr><td>KAlSi₃O₈ (inert)</td><td class="td-num">0,2515</td><td class="td-num">278,33</td><td class="td-num td-bold">70,00</td></tr>
+                <tr class="tr-total"><td>Total</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">791,07</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-gutter"><div class="sn">c</div></div>
+      <div class="step-content">
+        <div class="step-header">
+          <span class="step-title">Air untuk membentuk cake — neraca panas FBR (25%)</span>
+          <span class="step-toggle">+</span>
+        </div>
+        <div class="step-body">
+          <div class="step-desc">Reaksi oksidasi sulfida sangat eksotermik. Air berfungsi sebagai heat sink — menyerap panas surplus dengan menguap dari 25°C → 650°C.</div>
+          <div class="code-block"><span class="cm">-- Persamaan neraca panas --</span>
+H_ore(25°C) + n_H₂O × H₂₅(H₂O) = H_out(650°C) + n_H₂O × H₆₅₀(H₂O) + Q_HL
+
+<span class="cm">-- Nilai dari tabel soal --</span>
+H₂₅(H₂O)  = <span class="num">−285,83</span> kJ/mol
+H₆₅₀(H₂O) = <span class="num">−218,45</span> kJ/mol
+ΔH_H₂O    = H₆₅₀ − H₂₅ = <span class="num">+67,38</span> kJ/mol
+
+<span class="cm">-- Entalpi bijih input (25°C) --</span>
+H_ore = <span class="num">−5627,67</span> MJ
+
+<span class="cm">-- Entalpi output produk gas + padat (650°C, tanpa air) --</span>
+H_out = <span class="num">−8264,86</span> MJ
+
+<span class="cm">-- Hitung n_H₂O --</span>
+n_H₂O = (H_out − H_ore + Q_HL) / (H₂₅ − H₆₅₀)
+       = (<span class="num">−8264,86</span> − (<span class="num">−5627,67</span>) + <span class="num">400</span>) / (<span class="num">−285,83</span> − (<span class="num">−218,45</span>))
+       = <span class="num">−2237,19</span> / <span class="num">−67,38</span>
+       = <span class="num">33,20</span> kmol
+
+<span class="kw">m_H₂O = 33,20 × 18,00 = 597,6 kg</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="result">
+    <div>
+      <div class="result-label">AIR UNTUK CAKE (HEAT SINK)</div>
+      <div><span class="result-val">597,6</span><span class="result-unit">kg / ton bijih</span></div>
+    </div>
+    <div class="result-check">
+      Sanity check = 0,00 MJ <span>✓</span><br>
+      Udara = 2005,14 kg <span>✓</span><br>
+      Padat = 791,07 kg <span>✓</span>
+    </div>
+  </div>
+</div>
+
+<div id="panel-sim" class="panel">
+  <div class="section-head">
+    <span class="section-num" style="background:var(--bg3);color:var(--text);border:1px solid var(--border)">SIMULASI</span>
+    <span class="section-title">Pengaruh Parameter Proses Secara Real-Time</span>
+  </div>
+
+  <div class="sim-grid">
+    <div class="sim-card">
+      <div class="sim-card-title">SOAL I — EAF: Heat Loss & Power Factor</div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Heat loss (%)</span><span id="lbl-hl">15%</span></div>
+        <input type="range" min="5" max="35" value="15" step="1" id="sl-hl" oninput="updateEAF()">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Power factor</span><span id="lbl-pf">0,90</span></div>
+        <input type="range" min="0.60" max="1.00" value="0.90" step="0.01" id="sl-pf" oninput="updateEAF()">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Laju kalsin (ton/jam)</span><span id="lbl-rate">85</span></div>
+        <input type="range" min="20" max="200" value="85" step="1" id="sl-rate" oninput="updateEAF()">
+      </div>
+      <div class="sim-outputs">
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-qtrafo"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">Q TRAFO</div>
+            <div class="sim-out-val c-amber" id="out-qtrafo">1310,1</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">MJ/1000 kg</div>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-pw"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">DAYA LISTRIK</div>
+            <div class="sim-out-val c-blue" id="out-pw">30,93</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">MW</div>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-kva"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">KAPASITAS TRAFO</div>
+            <div class="sim-out-val c-green" id="out-kva">34,4</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">kVA</div>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-eff"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">EFISIENSI</div>
+            <div class="sim-out-val" id="out-eff">85,0</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-card">
+      <div class="sim-card-title">SOAL III — FBR: Heat Loss & Suhu Produk</div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Heat loss (MJ/ton)</span><span id="lbl-fhl">400</span></div>
+        <input type="range" min="50" max="900" value="400" step="10" id="sl-fhl" oninput="updateFBR()">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Suhu produk (°C)</span><span id="lbl-ftemp">650</span></div>
+        <input type="range" min="450" max="850" value="650" step="10" id="sl-ftemp" oninput="updateFBR()">
+      </div>
+      <div style="height:56px"></div>
+      <div class="sim-outputs">
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-dh"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">ΔH H₂O</div>
+            <div class="sim-out-val c-amber" id="out-dh">67,38</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">kJ/mol</div>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-nmol"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">n H₂O</div>
+            <div class="sim-out-val c-blue" id="out-nmol">33,20</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">kmol</div>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-mh2o"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">MASSA AIR CAKE</div>
+            <div class="sim-out-val c-green" id="out-mh2o">597,6</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">kg/ton</div>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="sim-out-fill-bg" id="fill-pct"></div>
+          <div class="sim-out-content">
+            <div class="sim-out-label">% BERAT BIJIH</div>
+            <div class="sim-out-val" id="out-pct">59,8</div>
+            <div style="font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px">%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:20px;font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.8">
+    <span style="color:var(--text);font-weight:600;">Catatan Metodologi Simulasi:</span><br>
+    <span style="color:var(--accent)">EAF:</span> Q_proses = konstanta +1113,37 MJ (fixed dari termodinamika). Hanya delivery path yang berubah.<br>
+    <span style="color:var(--accent2)">FBR:</span> ΔH_H₂O diinterpolasi linear ±0,034 kJ/mol/°C di sekitar H₆₅₀ = −218,45 kJ/mol. Estimasi first-order.
+  </div>
+</div>
+
+</main>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.tnav').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+function showTabById(id) {
+  var el = [...document.querySelectorAll('.tnav')].find(b => b.getAttribute('onclick').includes("'"+id+"'"));
+  showTab(id, el);
+}
+function toggleStep(el) {
+  el.classList.toggle('open');
+}
+
+// Visual Mapping utility
+function mapFill(id, value, min, max, colorVar) {
+  let pct = Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
+  let el = document.getElementById(id);
+  if(el) {
+    el.style.width = pct + '%';
+    el.style.background = `var(${colorVar})`;
+  }
+}
+
+function updateEAF() {
+  var hl = parseFloat(document.getElementById('sl-hl').value) / 100;
+  var pf = parseFloat(document.getElementById('sl-pf').value);
+  var rate = parseFloat(document.getElementById('sl-rate').value);
+  
+  document.getElementById('lbl-hl').textContent = Math.round(hl*100) + '%';
+  document.getElementById('lbl-pf').textContent = pf.toFixed(2).replace('.',',');
+  document.getElementById('lbl-rate').textContent = rate;
+  
+  var qP = 1113.37;
+  var qT = qP / (1 - hl);
+  var pw = qT * rate / 3600;
+  var kva = pw / pf;
+  var eff = (1-hl)*100;
+  
+  document.getElementById('out-qtrafo').textContent = qT.toFixed(1).replace('.',',');
+  document.getElementById('out-pw').textContent = pw.toFixed(2).replace('.',',');
+  document.getElementById('out-kva').textContent = kva.toFixed(1).replace('.',',');
+  document.getElementById('out-eff').textContent = eff.toFixed(1).replace('.',',');
+
+  // Interactive Visual Fills
+  mapFill('fill-qtrafo', qT, 1100, 1800, '--accent-dim');
+  mapFill('fill-pw', pw, 5, 100, '--accent2-dim');
+  mapFill('fill-kva', kva, 5, 120, '--accent3-dim');
+  mapFill('fill-eff', eff, 50, 100, '--border');
+}
+
+function updateFBR() {
+  var qHL = parseFloat(document.getElementById('sl-fhl').value);
+  var temp = parseFloat(document.getElementById('sl-ftemp').value);
+  
+  document.getElementById('lbl-fhl').textContent = qHL;
+  document.getElementById('lbl-ftemp').textContent = temp;
+  
+  var H25 = -285.83;
+  var H650b = -218.45;
+  var dT = temp - 650;
+  var Ht = H650b + dT * 0.034;
+  var dH = Math.abs(Ht - H25);
+  var Hore = -5627.67;
+  var Hout = -8264.86;
+  var numer = Hout - Hore + qHL;
+  var denom = H25 - Ht;
+  
+  var nH2O = Math.max(0, numer / denom);
+  var mH2O = nH2O * 18.0;
+  var pct = mH2O/10;
+  
+  document.getElementById('out-dh').textContent = dH.toFixed(2).replace('.',',');
+  document.getElementById('out-nmol').textContent = nH2O.toFixed(2).replace('.',',');
+  document.getElementById('out-mh2o').textContent = mH2O.toFixed(1).replace('.',',');
+  document.getElementById('out-pct').textContent = pct.toFixed(1).replace('.',',');
+
+  // Interactive Visual Fills
+  mapFill('fill-dh', dH, 50, 80, '--accent-dim');
+  mapFill('fill-nmol', nH2O, 10, 60, '--accent2-dim');
+  mapFill('fill-mh2o', mH2O, 200, 1000, '--accent3-dim');
+  mapFill('fill-pct', pct, 20, 100, '--border');
+}
+
+// Build matrix visualization with advanced styling
+var A = [
+  [0,     0,      2,     0,      0,       0,       0,     5.449],
+  [0,     0,      0,     1,      1,       0,       0,     5.449],
+  [0,     0,      1,     1,      0,       0,       1,     10.898],
+  [0,     1,      0,     0,      0,      -1,       0,     0],
+  [2,     2,      0,     0,     -1,      -2,      -2,     0],
+  [0,     0,      0,     0,     14.37, -48.072,    0,     0],
+  [0,   910.7,  13.86, -24.3, -165.6,  -895.51, -234.41, -1412.99]
+];
+var rowLabels = ['R1 Cu','R2 Fe','R3 S','R4 Si','R5 O','R6 slag','R7 heat'];
+var colLabels = ['n_O₂','SiO₂f','Cu₂S','FeS','FeO','SiO₂s','SO₂','b'];
+var g = document.getElementById('matrix-grid');
+if(g){
+  var headerRow = colLabels.map(c=>'<div class="mx-cell mx-head">'+c+'</div>').join('');
+  g.innerHTML = '<div class="mx-cell mx-head" style="grid-column:1;"></div>' + headerRow;
+  A.forEach(function(row, ri){
+    var maxAbs = Math.max(...row.map(Math.abs));
+    var rowHtml = '<div class="mx-cell mx-head" style="text-align:right; padding-right:12px;">'+rowLabels[ri]+'</div>';
+    row.forEach(function(v, ci){
+      var cls, txt;
+      if(ci===7){ cls='mx-rhs'; txt=v===0?'0':v.toFixed(v===Math.round(v)?0:2); }
+      else if(v===0){ cls='mx-zero'; txt='0'; }
+      else if(v>0){ cls='mx-pos'; txt=v===Math.round(v)?v:v.toFixed(Math.abs(v)<2?2:1); }
+      else{ cls='mx-neg'; txt=v===Math.round(v)?v:v.toFixed(Math.abs(v)<2?2:1); }
+      var alpha = maxAbs>0 ? 0.3 + 0.7*(Math.abs(v)/maxAbs) : 0.3;
+      rowHtml += '<div class="mx-cell '+cls+'" title="Value: '+v+'" style="opacity:'+Math.max(0.4, alpha).toFixed(2)+'">'+txt+'</div>';
+    });
+    g.innerHTML += rowHtml;
+  });
+  g.style.gridTemplateColumns = 'repeat(9,1fr)';
+}
+
+// Initialize simulations
+window.addEventListener('DOMContentLoaded', () => {
+  updateEAF();
+  updateFBR();
+});
+</script>
+</body>
+</html>
